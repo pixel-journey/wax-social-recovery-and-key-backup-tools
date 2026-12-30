@@ -1,13 +1,13 @@
 # Social recovery is a threshold, not a shared seed
 
 > **Trust:** `educational-reference`  
-> **Course:** [EDUCATION.md](EDUCATION.md) · hybrid owner submit [docs/RECOVERY-SUBMIT.md](docs/RECOVERY-SUBMIT.md)
+> **Course:** [EDUCATION.md](EDUCATION.md) · hybrid owner submit [docs/RECOVERY-SUBMIT.md](docs/RECOVERY-SUBMIT.md) · plan gates [docs/RECOVERY-PLAN.md](docs/RECOVERY-PLAN.md)
 
 **One-sentence goal:** Score a backup posture, and show that threshold 1 is not recovery, seed sharing is high risk, and a 2-of-3 weight design has three minimal pairs — including one that excludes you.
 
 **Code under test:** `npm test`. Does not broadcast `updateauth`. Does not ask for a seed.
 
-`buildHybridOwnerUpdateAuth` builds an unsigned owner authority with **your public key + helper account weights** (threshold ≥ 2). Private keys and seed language are refused.
+`buildHybridOwnerUpdateAuth` builds an unsigned owner authority with **your public key + helper account weights** (threshold ≥ 2). Private keys and seed language are refused. `planSocialRecovery` refuses on-chain propose until posture ≥ 50 and blocking policy risks are cleared.
 
 Official: [WAX permissions](https://docs.wax.io/build/core-concepts/permissions) · [Security and recovery](https://docs.wax.io/learn/getting-started/security-and-recovery).
 
@@ -23,6 +23,7 @@ Official: [WAX permissions](https://docs.wax.io/build/core-concepts/permissions)
 | Threshold 5 with 2 helpers | `impossible` |
 | You alone at the threshold | note `Self alone` |
 | `buildHybridOwnerUpdateAuth` threshold 1 | **Refused** |
+| Plan with weak posture | `improve-posture` before updateauth |
 
 ## Related
 
