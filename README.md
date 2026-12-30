@@ -5,6 +5,8 @@
 
 **One-sentence goal:** Score a backup posture, and show that threshold 1 is not recovery, seed sharing is high risk, and a 2-of-3 weight design has three minimal pairs — including one that excludes you.
 
+`2` helpers at threshold `2` is `review`, not `balanced` and not `impossible`. `3` of `3` is `balanced`. Two offline copies, and nothing else, score `25`. One copy scores `0`. [TWO-OF-TWO.md](TWO-OF-TWO.md).
+
 **Code under test:** `npm test`. Does not broadcast `updateauth`. Does not ask for a seed.
 
 `buildHybridOwnerUpdateAuth` builds an unsigned owner authority with **your public key + helper account weights** (threshold ≥ 2). Private keys and seed language are refused. `planSocialRecovery` refuses on-chain propose until posture ≥ 50 and blocking policy risks are cleared. `planHelperList` refuses a helper that is the **same account** as the owner.
